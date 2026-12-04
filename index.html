@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevKit UZ — free, private, browser-based developer tools. JSON, Base64, URL encoding, SHA-256, UUIDs, passwords and text diff.">
+  <meta name="theme-color" content="#0d1530">
+  <meta name="color-scheme" content="light dark">
+  <title>DevKit UZ — Developer Toolkit</title>
+  <link rel="stylesheet" href="./css/style.css?v=1">
+  <script type="module" src="./js/app.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <a href="./" class="brand" aria-label="DevKit UZ home">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <span><strong>DevKit<span class="brand-accent"> UZ</span></strong><small>developer toolkit</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy-pill" data-i18n="privacy">● Ma'lumotlar brauzeringizda qoladi</span>
+      <a class="github-link" href="https://github.com/usmonaliusmonov07-prog/devkit-uz" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">GitHub ↗</a>
+      <button id="langToggle" class="icon-button" type="button" aria-label="Switch language">EN</button>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Developer tools">
+      <p class="sidebar-label" data-i18n="tools">VOSITALAR</p>
+      <label class="sr-only" for="toolSearch" data-i18n="searchLabel">Vositalarni qidirish</label>
+      <input id="toolSearch" class="tool-search" type="search" placeholder="🔎 Vosita qidirish..." data-placeholder="search" autocomplete="off">
+      <nav id="toolNav" class="tool-nav" aria-label="Tools">
+        <button class="tool-nav-item active" type="button" data-tool="json" aria-current="page"><span>⌘</span><span data-i18n="json">JSON Formatter</span></button>
+        <button class="tool-nav-item" type="button" data-tool="base64"><span>64</span><span data-i18n="base64">Base64 Encoder</span></button>
+        <button class="tool-nav-item" type="button" data-tool="url"><span>↗</span><span data-i18n="url">URL Encoder</span></button>
+        <button class="tool-nav-item" type="button" data-tool="hash"><span>#</span><span data-i18n="hash">SHA-256 Hash</span></button>
+        <button class="tool-nav-item" type="button" data-tool="uuid"><span>◈</span><span data-i18n="uuid">UUID Generator</span></button>
+        <button class="tool-nav-item" type="button" data-tool="password"><span>✳</span><span data-i18n="password">Password Generator</span></button>
+        <button class="tool-nav-item" type="button" data-tool="diff"><span>≠</span><span data-i18n="diff">Text Compare</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="live-dot"></span><span data-i18n="local">Local-first • No account needed</span>
+      </div>
+    </aside>
+
+    <main id="main-content" class="content">
+      <section class="hero">
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">OCHIQ KODLI • BEPUL • MAXFIY</p>
+          <h1 data-i18n="hero">Dasturchining kundalik ish qurollari.</h1>
+          <p class="hero-sub" data-i18n="sub">JSON, matn va kod bilan tezroq ishlang. Hisob ochish shart emas — barcha vositalar brauzeringizda ishlaydi.</p>
+        </div>
+        <div class="hero-decoration" aria-hidden="true"><span>{ }</span><span>&lt;/&gt;</span><span>0101</span></div>
+      </section>
+
+      <div class="section-head">
+        <div><p class="eyebrow" data-i18n="workspace">WORKSPACE</p><h2 id="activeToolTitle">JSON Formatter</h2></div>
+        <span class="workspace-chip" data-i18n="offline">Client-side processing</span>
+      </div>
+
+      <section class="tool-panel" id="panel-json" data-panel="json" aria-labelledby="jsonTitle">
+        <div class="panel-head"><h3 id="jsonTitle" data-i18n="json">JSON Formatter</h3><span class="tag" data-i18n="jsonTag">Format • Minify • Validate</span></div>
+        <label for="jsonInput" data-i18n="input">Kirish</label>
+        <textarea id="jsonInput" spellcheck="false" placeholder='{"name":"DevKit UZ","version":1}' rows="9"></textarea>
+        <div class="actions">
+          <button class="button primary" id="jsonFormat" type="button" data-i18n="format">Formatlash</button>
+          <button class="button secondary" id="jsonMinify" type="button" data-i18n="minify">Siqish</button>
+          <button class="button secondary" id="jsonValidate" type="button" data-i18n="validate">Tekshirish</button>
+          <button class="button ghost" id="jsonSample" type="button" data-i18n="sample">Namuna</button>
+        </div>
+        <div class="result-head"><label for="jsonOutput" data-i18n="result">Natija</label><button class="copy-button" type="button" data-copy="jsonOutput" data-i18n="copy">⧉ Nusxalash</button></div>
+        <pre class="output" id="jsonOutput" tabindex="0" aria-live="polite"></pre>
+      </section>
+
+      <section class="tool-panel" id="panel-base64" data-panel="base64" hidden>
+        <div class="panel-head"><h3 data-i18n="base64">Base64 Encoder</h3><span class="tag">UTF-8 • Unicode</span></div>
+        <label for="base64Input" data-i18n="input">Kirish</label>
+        <textarea id="base64Input" rows="7" spellcheck="false" placeholder="Salom, dunyo! 🌍"></textarea>
+        <div class="actions">
+          <button id="base64Encode" class="button primary" type="button" data-i18n="encode">Kodlash</button>
+          <button id="base64Decode" class="button secondary" type="button" data-i18n="decode">Dekodlash</button>
+        </div>
+        <div class="result-head"><label for="base64Output" data-i18n="result">Natija</label><button class="copy-button" type="button" data-copy="base64Output" data-i18n="copy">⧉ Nusxalash</button></div>
+        <pre class="output" id="base64Output" tabindex="0" aria-live="polite"></pre>
+      </section>
+
+      <section class="tool-panel" id="panel-url" data-panel="url" hidden>
+        <div class="panel-head"><h3 data-i18n="url">URL Encoder</h3><span class="tag">URIComponent</span></div>
+        <label for="urlInput" data-i18n="input">Kirish</label>
+        <textarea id="urlInput" rows="7" spellcheck="false" placeholder="salom dunyo?til=uz"></textarea>
+        <div class="actions">
+          <button id="urlEncode" class="button primary" type="button" data-i18n="encode">Kodlash</button>
+          <button id="urlDecode" class="button secondary" type="button" data-i18n="decode">Dekodlash</button>
+        </div>
+        <div class="result-head"><label for="urlOutput" data-i18n="result">Natija</label><button class="copy-button" type="button" data-copy="urlOutput" data-i18n="copy">⧉ Nusxalash</button></div>
+        <pre class="output" id="urlOutput" tabindex="0" aria-live="polite"></pre>
+      </section>
+
+      <section class="tool-panel" id="panel-hash" data-panel="hash" hidden>
+        <div class="panel-head"><h3 data-i18n="hash">SHA-256 Hash</h3><span class="tag">Web Crypto API</span></div>
+        <p class="hint" data-i18n="hashHint">Matndan SHA-256 xesh hisoblang. Bu parol saqlash uchun maxsus algoritm emas.</p>
+        <label for="hashInput" data-i18n="input">Kirish</label>
+        <textarea id="hashInput" rows="6" spellcheck="false" placeholder="Hash this text"></textarea>
+        <div class="actions"><button id="hashGenerate" class="button primary" type="button" data-i18n="generate">Yaratish</button></div>
+        <div class="result-head"><label for="hashOutput" data-i18n="result">Natija</label><button class="copy-button" type="button" data-copy="hashOutput" data-i18n="copy">⧉ Nusxalash</button></div>
+        <pre class="output" id="hashOutput" tabindex="0" aria-live="polite"></pre>
+      </section>
+
+      <section class="tool-panel" id="panel-uuid" data-panel="uuid" hidden>
+        <div class="panel-head"><h3 data-i18n="uuid">UUID Generator</h3><span class="tag">UUID v4 • Secure Random</span></div>
+        <label for="uuidCount" data-i18n="quantity">Soni (1–25)</label>
+        <input id="uuidCount" class="number-input" type="number" min="1" max="25" value="5">
+        <div class="actions"><button id="uuidGenerate" class="button primary" type="button" data-i18n="generate">Yaratish</button></div>
+        <div class="result-head"><label for="uuidOutput" data-i18n="result">Natija</label><button class="copy-button" type="button" data-copy="uuidOutput" data-i18n="copy">⧉ Nusxalash</button></div>
+        <pre class="output" id="uuidOutput" tabindex="0" aria-live="polite"></pre>
+      </section>
+
+      <section class="tool-panel" id="panel-password" data-panel="password" hidden>
+        <div class="panel-head"><h3 data-i18n="password">Password Generator</h3><span class="tag" data-i18n="secure">Cryptographically secure</span></div>
+        <label for="passwordLength"><span data-i18n="length">Uzunligi</span> · <strong id="lengthValue">20</strong></label>
+        <input id="passwordLength" class="range" type="range" min="8" max="64" value="20">
+        <div class="options">
+          <label><input id="pwUpper" type="checkbox" checked> <span data-i18n="upper">Katta harflar (A-Z)</span></label>
+          <label><input id="pwLower" type="checkbox" checked> <span data-i18n="lower">Kichik harflar (a-z)</span></label>
+          <label><input id="pwDigits" type="checkbox" checked> <span data-i18n="digits">Raqamlar (0-9)</span></label>
+          <label><input id="pwSymbols" type="checkbox" checked> <span data-i18n="symbols">Belgilar (!@#...)</span></label>
+        </div>
+        <div class="actions"><button id="pwGenerate" class="button primary" type="button" data-i18n="generate">Yaratish</button></div>
+        <div class="result-head"><label for="pwOutput" data-i18n="result">Natija</label><button class="copy-button" type="button" data-copy="pwOutput" data-i18n="copy">⧉ Nusxalash</button></div>
+        <pre class="output" id="pwOutput" tabindex="0" aria-live="polite"></pre>
+        <p class="hint" data-i18n="pwHint">Parol serverga yuborilmaydi. Xavfsiz joyda saqlang.</p>
+      </section>
+
+      <section class="tool-panel" id="panel-diff" data-panel="diff" hidden>
+        <div class="panel-head"><h3 data-i18n="diff">Text Compare</h3><span class="tag" data-i18n="line">Line-by-line diff</span></div>
+        <div class="two-col">
+          <div><label for="diffLeft" data-i18n="original">Asl matn</label><textarea id="diffLeft" rows="8" spellcheck="false" placeholder="Line one&#10;Line two"></textarea></div>
+          <div><label for="diffRight" data-i18n="modified">Yangi matn</label><textarea id="diffRight" rows="8" spellcheck="false" placeholder="Line one&#10;Changed line"></textarea></div>
+        </div>
+        <div class="actions"><button id="diffCompare" class="button primary" type="button" data-i18n="compare">Taqqoslash</button></div>
+        <div class="result-head"><span data-i18n="result">Natija</span><button class="copy-button" type="button" data-copy="diffOutput" data-i18n="copy">⧉ Nusxalash</button></div>
+        <div id="diffOutput" class="diff-output" tabindex="0" aria-live="polite"></div>
+        <p class="hint" data-i18n="diffHint">Matn 150 qatordan oshmasligi kerak (har bir maydon uchun).</p>
+      </section>
+
+      <p class="help-line"><span aria-hidden="true">✦</span> <span data-i18n="help">Hech qanday matn serverga yuborilmaydi. Faqat til va mavzu sozlamalari eslab qolinadi.</span></p>
+    </main>
+  </div>
+  <footer class="footer"><span>© 2026 DevKit UZ · MIT License</span><span data-i18n="footer">Open source. Built for developers, by developers.</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
