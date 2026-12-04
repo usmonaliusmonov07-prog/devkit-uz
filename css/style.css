@@ -9,3 +9,20 @@ button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit}button:
 @media(max-width:750px){.topbar{height:70px}.brand strong{font-size:18px}.brand-mark{width:41px;height:41px}.github-link{display:none}.shell{display:flex;flex-direction:column;gap:18px;padding:15px}.sidebar{position:static;padding:12px}.sidebar-label,.sidebar-bottom{display:none}.tool-nav{flex-direction:row;overflow-x:auto;padding:4px 0 9px;margin:6px 0 0;scrollbar-width:thin}.tool-nav-item{width:max-content;white-space:nowrap;padding:8px 10px}.tool-nav-item>span:first-child{width:25px;height:25px}.tool-search{height:39px}.hero{padding:27px 23px}.section-head{margin-top:24px}.workspace-chip{display:none}.panel-head{align-items:flex-start}.tag{font-size:10px}.footer{flex-direction:column;text-align:center}}
 @media(max-width:540px){.two-col,.options{grid-template-columns:1fr}.actions{gap:8px}.button{flex:1;min-width:110px;padding:12px 10px}.hero h1{font-size:28px}.hero-sub{font-size:13px}.top-actions{gap:6px}.icon-button{min-width:38px;height:36px}.section-head h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+/* Mobile layout hardening: prevent bottom over-scroll and horizontal page overflow. */
+html { max-width:100%; overflow-x:clip; overscroll-behavior-y:none; }
+body {
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh;
+  max-width:100%;
+  overflow-x:clip;
+  overscroll-behavior-y:none;
+}
+.topbar, .footer { flex-shrink:0; }
+.shell { width:100%; min-height:0; flex:1 0 auto; margin:0 auto; }
+@media (max-width:750px) {
+  .shell { min-height:0; }
+  .sidebar, .content, .tool-panel { min-width:0; max-width:100%; }
+}
