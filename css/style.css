@@ -26,3 +26,37 @@ body {
   .shell { min-height:0; }
   .sidebar, .content, .tool-panel { min-width:0; max-width:100%; }
 }
+
+/* Mobile scroll container fix.
+   Clip the outer viewport and let the document body own vertical scrolling.
+   This prevents mobile in-app browsers from panning into empty space
+   beyond the footer, while preserving horizontal scrolling in tool tabs. */
+@media (max-width: 750px) {
+  html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shell {
+    flex: 1 0 auto;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .tool-nav {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+  .footer { width: 100%; }
+}
